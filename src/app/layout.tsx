@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Geist, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { getSettings } from "@/lib/content";
 import "./globals.css";
 import { Track } from "@/components/site/Track";
@@ -7,15 +7,19 @@ import { Track } from "@/components/site/Track";
 // Geist, not Inter: the same neutral-grotesque clarity with a little more
 // character in the numerals and a tighter display cut, which the big headings
 // on this page live off.
-const sans = Geist({
-  subsets: ["latin"],
+// Self-hosted, not next/font/google: the build fetched these from Google at
+// build time, and a flaky connection there failed the whole build on a font.
+// The variable woff2 covers every weight in one file.
+const sans = localFont({
+  src: "./fonts/geist-sans.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -23,10 +27,11 @@ const jetbrains = JetBrains_Mono({
 // The italic serif voice, at every size from the hero name down to a timeline
 // year. EB Garamond keeps its stroke on the dark substrate, where a
 // high-contrast display serif drops its hairlines and goes patchy.
-const serif = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+const serif = localFont({
+  src: [
+    { path: "./fonts/eb-garamond.woff2", weight: "400 800", style: "normal" },
+    { path: "./fonts/eb-garamond-italic.woff2", weight: "400 800", style: "italic" },
+  ],
   variable: "--font-serif",
   display: "swap",
 });
